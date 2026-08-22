@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cotizador PolyPrint</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-900 text-slate-100 p-4 font-sans">
+  <div class="max-w-md mx-auto bg-slate-800 p-6 rounded-2xl shadow-xl space-y-4">
+    <h1 class="text-xl font-bold text-center text-indigo-400">Cotizador de Impresión 3D</h1>
+    
+    <div class="grid grid-cols-2 gap-3">
+      <div>
+        <label class="text-xs text-slate-400">Gramos de Filamento</label>
+        <input id="gramos" type="number" value="100" class="w-full bg-slate-700 p-2 rounded border border-slate-600">
+      </div>
+      <div>
+        <label class="text-xs text-slate-400">Precio Rollo ($/kg)</label>
+        <input id="precioRollo" type="number" value="300" class="w-full bg-slate-700 p-2 rounded border border-slate-600">
+      </div>
+    </div>
+
+    <div class="grid grid-cols-2 gap-3">
+      <div>
+        <label class="text-xs text-slate-400">Horas Impresión</label>
+        <input id="horasImp" type="number" value="10" class="w-full bg-slate-700 p-2 rounded border border-slate-600">
+      </div>
+      <div>
+        <label class="text-xs text-slate-400">Costo Primer ($)</label>
+        <input id="primer" type="number" value="15" class="w-full bg-slate-700 p-2 rounded border border-slate-600">
+      </div>
+    </div>
+
+    <div class="grid grid-cols-2 gap-3">
+      <div>
+        <label class="text-xs text-slate-400">Horas Mano de Obra</label>
+        <input id="horasMo" type="number" value="2" class="w-full bg-slate-700 p-2 rounded border border-slate-600">
+      </div>
+      <div>
+        <label class="text-xs text-slate-400">Tarifa MO ($/hora)</label>
+        <input id="tarifaMo" type="number" value="100" class="w-full bg-slate-700 p-2 rounded border border-slate-600">
+      </div>
+    </div>
+
+    <div>
+      <label class="text-xs text-slate-400">Margen Ganancia (%)</label>
+      <input id="margen" type="number" value="40" class="w-full bg-slate-700 p-2 rounded border border-slate-600">
+    </div>
+
+    <button onclick="calcular()" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-3 rounded-xl transition">
+      Calcular Cotización
+    </button>
+
+    <div class="pt-4 border-t border-slate-700 space-y-2">
+      <div class="flex justify-between text-sm">
+        <span class="text-slate-400">Costo Producción:</span>
+        <span id="costoProd" class="font-semibold">$0.00</span>
+      </div>
+      <div class="flex justify-between text-lg font-bold text-emerald-400">
+        <span>Precio Sugerido:</span>
+        <span id="precioVenta">$0.00</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function calcular() {
+      const gramos = Number(document.getElementById('gramos').value) || 0;
+      const precioRollo = Number(document.getElementById('precioRollo').value) || 0;
+      const horasImp = Number(document.getElementById('horasImp').value) || 0;
+      const primer = Number(document.getElementById('primer').value) || 0;
+      const horasMo = Number(document.getElementById('horasMo').value) || 0;
+      const tarifaMo = Number(document.getElementById('tarifaMo').value) || 0;
+      const margen = Number(document.getElementById('margen').value) || 0;
+
+      // Cálculos
+      const costoFilamento = (precioRollo / 1000) * gramos;
+      const costoMaqLuz = horasImp * 1.60; // 1.28 desgaste + 0.32 CFE
+      const costoManoObra = horasMo * tarifaMo;
+      
+      const costoTotal = costoFilamento + costoMaqLuz + primer + costoManoObra;
+      const precioFinal = costoTotal * (1 + (margen / 100));
+
+      document.getElementById('costoProd').innerText = `$${costoTotal.toFixed(2)}`;
+      document.getElementById('precioVenta').innerText = `$${precioFinal.toFixed(2)}`;
+    }
+  </script>
+</body>
+</html>
